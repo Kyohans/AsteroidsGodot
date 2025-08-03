@@ -1,0 +1,79 @@
+[gd_scene load_steps=8 format=3 uid="uid://c6l5jx4th8xmx"]
+
+[ext_resource type="Texture2D" uid="uid://bdblge8se7a2t" path="res://256px/PlayerRed_Frame_01_png_processed.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bkoxqv5674s8t" path="res://Scenes/Player/player.gd" id="1_yw30f"]
+[ext_resource type="Texture2D" uid="uid://conbynh0fyugk" path="res://256px/PlayerRed_Frame_02_png_processed.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://bt0s60cna0evs" path="res://256px/PlayerRed_Frame_03_png_processed.png" id="3_hqtel"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mtuoh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i3pqv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4flbx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4flbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hqtel")
+}],
+"loop": false,
+"name": &"turn",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 1
+script = ExtResource("1_yw30f")
+
+[node name="Guns" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="LeftGun" type="Marker2D" parent="Guns"]
+unique_name_in_owner = true
+position = Vector2(-16, 0)
+
+[node name="RightGun" type="Marker2D" parent="Guns"]
+unique_name_in_owner = true
+position = Vector2(16, 0)
+
+[node name="GravityPull" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityPull"]
+scale = Vector2(12, 12)
+shape = SubResource("CircleShape2D_mtuoh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_i3pqv")
+animation = &"turn"
+autoplay = "default"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+
+[node name="BulletInterval" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.4
+one_shot = true
+
+[connection signal="attract_object" from="." to="." method="_on_attract_object"]
+[connection signal="body_entered" from="GravityPull" to="." method="_on_gravity_pull_body_entered"]
+[connection signal="body_exited" from="GravityPull" to="." method="_on_gravity_pull_body_exited"]

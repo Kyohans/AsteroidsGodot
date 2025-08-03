@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cnqen2yjpa8ba"]
+
+[ext_resource type="PackedScene" uid="uid://c6l5jx4th8xmx" path="res://Scenes/Player/player.tscn" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://cq8kex5r0x7ya" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://cdeoe2lai6v4k" path="res://Scenes/Asteroid/asteroid.tscn" id="2_feb5d"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_feb5d")
+
+[node name="Player" parent="." instance=ExtResource("1_e2o6t")]
+
+[node name="Asteroid" parent="." instance=ExtResource("2_feb5d")]
+position = Vector2(152, -45)
+
+[connection signal="attract_object" from="Player" to="Asteroid" method="_on_found_player"]
+[connection signal="deter_object" from="Player" to="Player" method="_on_gravity_pull_body_exited"]
+[connection signal="deter_object" from="Player" to="Asteroid" method="_on_lost_player"]

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://b270ohfnipvfx"]
+
+[ext_resource type="Script" uid="uid://x0yrfv112ny2" path="res://Scenes/Player/bullet/bullet.gd" id="1_k2a0t"]
+[ext_resource type="Texture2D" uid="uid://ceahs7mv5rba6" path="res://256px/Minigun_Large_png_processed.png" id="1_txs3d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k2a0t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_txs3d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8pb5"]
+size = Vector2(12, 24)
+
+[node name="Bullet" type="Area2D"]
+top_level = true
+script = ExtResource("1_k2a0t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_k2a0t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_e8pb5")

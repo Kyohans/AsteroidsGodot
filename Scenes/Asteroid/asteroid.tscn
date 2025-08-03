@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdeoe2lai6v4k"]
+
+[ext_resource type="Script" uid="uid://dda7dp5xfy7x" path="res://Scenes/Asteroid/asteroid.gd" id="1_ov0aj"]
+[ext_resource type="Texture2D" uid="uid://dhgsspb43dbjs" path="res://256px/Asteroid 03_png_processed.png" id="1_ulbky"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ov0aj"]
+
+[node name="Asteroid" type="CharacterBody2D"]
+script = ExtResource("1_ov0aj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ulbky")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1.56016, 1.56016)
+shape = SubResource("CircleShape2D_ov0aj")
